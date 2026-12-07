@@ -19,6 +19,7 @@ import { BiLogoTailwindCss, BiLogoPostgresql } from "react-icons/bi"
 import { TbBrandMysql } from "react-icons/tb"
 import { TfiGithub } from "react-icons/tfi"
 import { FaDocker, FaLinux } from "react-icons/fa6"
+import { Rocket } from "lucide-react"
 
 export type Tech = {
   label: string
@@ -48,6 +49,12 @@ export const stack: Tech[] = [
     icon: <FaDocker />,
     className:
       "bg-blue-600/15 text-blue-700 dark:[--tint:var(--color-blue-600)] dark:text-blue-400",
+  },
+  {
+    label: "DOKPLOY",
+    icon: <Rocket />,
+    className:
+      "bg-neutral-600/15 text-neutral-700 dark:[--tint:var(--color-neutral-600)] dark:text-neutral-400",
   },
   {
     label: "DRIZZLE",

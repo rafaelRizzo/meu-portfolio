@@ -33,6 +33,26 @@ const HD16x9 = [1920, 1080] as const
 
 export const projects: Project[] = [
   {
+    title: "Hermes",
+    description:
+      "Softswitch SIP: do cadastro da empresa à chamada, num só painel. Kamailio roteia a sinalização, RTPengine repassa a mídia e o painel cuida de clientes, rotas, tarifas, CDR e monitoramento.",
+    url: "hermes.rafael-rizzo.com",
+    image: img("hermes.webp"),
+    size: [2576, 1610],
+    projectLink: "https://hermes.rafael-rizzo.com",
+    repoLink: "https://github.com/sofon-org/hermes",
+  },
+  {
+    title: "yoinks-web",
+    description:
+      "Interface web para o yoinks: cole o link, escolha a resolução ou mp3 e baixe. YouTube, X, Instagram, TikTok e mais de 1.800 sites. React, shadcn/ui e yt-dlp rodando na sua máquina.",
+    url: "github.com/rafaelRizzo/yoinks-web",
+    image: img("yoinks-web.webp"),
+    size: [1600, 778],
+    projectLink: "https://github.com/rafaelRizzo/yoinks-web",
+    repoLink: "https://github.com/rafaelRizzo/yoinks-web",
+  },
+  {
     title: "open-filter",
     description:
       "Editor de fotos no navegador com filtros, curvas, LUT 3D e presets. Processa em WebGL e a foto nunca sai do seu computador. React, PixiJS e Supabase.",
@@ -50,6 +70,16 @@ export const projects: Project[] = [
     size: [2352, 514],
     projectLink: "https://github.com/rafaelRizzo/dynamic-lite",
     repoLink: "https://github.com/rafaelRizzo/dynamic-lite",
+  },
+  {
+    title: "Cards",
+    description:
+      "Guarde scripts, respostas e objeções do atendimento e copie com um clique. Login com Google e os cards ficam salvos na sua conta.",
+    url: "cards.rafael-rizzo.com",
+    image: img("cards.webp"),
+    size: [2576, 1619],
+    projectLink: "https://cards.rafael-rizzo.com/",
+    repoLink: "https://github.com/rafaelRizzo/cards-json",
   },
   {
     title: "Eco",
@@ -73,6 +103,15 @@ export const projects: Project[] = [
     repoLink: "https://github.com/rafaelRizzo/log-tracer-psql",
   },
   {
+    title: "Stock Lan",
+    description: "Sistema de gestão de estoque: matéria-prima, produtos acabados, vendas e relatórios.",
+    url: "github.com/rafaelRizzo/stock-lan",
+    image: img("stock-lan.webp"),
+    size: [2940, 1838],
+    projectLink: "https://github.com/rafaelRizzo/stock-lan",
+    repoLink: "https://github.com/rafaelRizzo/stock-lan",
+  },
+  {
     title: "Manage FW",
     description: "Firewall custom com nftables e Fail2Ban, whitelist de IPs via CLI.",
     url: "github.com/rafaelRizzo/manage-fw",
@@ -89,29 +128,12 @@ export const projects: Project[] = [
     ],
   },
   {
-    title: "Stock Lan",
-    description: "Sistema de gestão de estoque: matéria-prima, produtos acabados, vendas e relatórios.",
-    url: "github.com/rafaelRizzo/stock-lan",
-    image: img("stock-lan.webp"),
-    size: [2940, 1838],
-    projectLink: "https://github.com/rafaelRizzo/stock-lan",
-    repoLink: "https://github.com/rafaelRizzo/stock-lan",
-  },
-  {
     title: "ConectaSST",
     description: "Landing page para o evento ConectaSST.",
     url: "connectsst-ivpg.vercel.app",
     image: img("conecta-sst.webp"),
     size: HD,
     projectLink: "https://connectsst-ivpg.vercel.app/",
-  },
-  {
-    title: "Cards JSON",
-    description: "Scripts para gerar copia e cola.",
-    url: "cards.rafael-rizzo.com",
-    image: img("cards-json.webp"),
-    size: HD,
-    projectLink: "https://cards.rafael-rizzo.com/",
   },
   {
     title: "FAQ Issabel PBX",
