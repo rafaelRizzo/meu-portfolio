@@ -15,7 +15,7 @@ const icons = {
 
 export function Footer() {
   return (
-    <footer className="flex flex-col items-center gap-6 border-t pt-10">
+    <footer className="flex flex-col items-center gap-6 border-t pt-8">
       <BlurFade inView>
         <RainbowButton asChild>
           <a href={profile.contactUrl} target="_blank" rel="noopener noreferrer">

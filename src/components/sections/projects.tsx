@@ -1,8 +1,8 @@
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { ExternalLink } from "lucide-react"
+import { motion } from "motion/react"
 import { FaGithub } from "react-icons/fa6"
 
-import { BlurFade } from "@/components/magicui/blur-fade"
 import { Button } from "@/components/ui/button"
 import { AnimatedSpan, Terminal, TypingAnimation } from "@/components/ui/terminal"
 import { projects, type Project, type Screenshot } from "@/data/projects"
@@ -93,15 +93,21 @@ function ScreenshotSwitcher({ project }: { project: Project }) {
   )
 }
 
-function ProjectItem({ project }: { project: Project }) {
+function ProjectDetail({ project }: { project: Project }) {
   return (
-    <BlurFade inView offset={12} className="space-y-4">
+    <motion.div
+      key={project.title}
+      initial={{ opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.25 }}
+      className="min-w-0 space-y-4 md:min-h-[34rem]"
+    >
+      {project.terminal ? <TerminalFrame project={project} /> : <ScreenshotSwitcher project={project} />}
+
       <div className="space-y-1">
         <h3 className="text-base font-semibold tracking-tight">{project.title}</h3>
         <p className="text-muted-foreground text-sm">{project.description}</p>
       </div>
-
-      {project.terminal ? <TerminalFrame project={project} /> : <ScreenshotSwitcher project={project} />}
 
       <div className="flex gap-2">
         <Button asChild size="sm">
@@ -124,16 +130,99 @@ function ProjectItem({ project }: { project: Project }) {
           </Button>
         )}
       </div>
-    </BlurFade>
+    </motion.div>
   )
 }
 
+/** Tempo que cada projeto fica na tela enquanto ninguém interage. */
+const AUTOPLAY_MS = 6000
+
 export function Projects() {
+  const [index, setIndex] = useState(0)
+  // Qualquer interação desliga o autoplay de vez. Quem prefere menos movimento nem começa.
+  const [playing, setPlaying] = useState(() => !window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+  const [inView, setInView] = useState(false)
+  const rootRef = useRef<HTMLDivElement>(null)
+  const listRef = useRef<HTMLDivElement>(null)
+  const running = playing && inView
+  const project = projects[index]
+
+  useEffect(() => {
+    const root = rootRef.current
+    if (!root) return
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.3 })
+    observer.observe(root)
+    return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
+    if (!running) return
+    const id = setTimeout(() => setIndex((i) => (i + 1) % projects.length), AUTOPLAY_MS)
+    return () => clearTimeout(id)
+  }, [index, running])
+
+  // Mantém o item ativo visível dentro da lista, sem rolar a página.
+  useEffect(() => {
+    const list = listRef.current
+    const item = list?.children[index] as HTMLElement | undefined
+    if (!list || !item) return
+    list.scrollTo({
+      top: item.offsetTop - (list.clientHeight - item.offsetHeight) / 2,
+      left: item.offsetLeft - (list.clientWidth - item.offsetWidth) / 2,
+      behavior: "smooth",
+    })
+  }, [index])
+
+  // Já deixa a imagem do próximo projeto no cache.
+  useEffect(() => {
+    const next = projects[(index + 1) % projects.length]
+    if (next.image) new Image().src = next.image
+  }, [index])
+
+  const stop = () => setPlaying(false)
+
   return (
-    <div className="space-y-12">
-      {projects.map((project) => (
-        <ProjectItem key={project.title} project={project} />
-      ))}
+    <div
+      ref={rootRef}
+      onPointerDown={stop}
+      onKeyDown={stop}
+      onFocus={stop}
+      onWheel={stop}
+      className="grid gap-4 md:grid-cols-[10.5rem_minmax(0,1fr)] md:gap-6"
+    >
+      <div
+        ref={listRef}
+        role="group"
+        aria-label="Projetos"
+        className="relative -mx-1 flex gap-1 overflow-x-auto px-1 pb-1 md:mx-0 md:max-h-[30rem] md:flex-col md:overflow-x-visible md:overflow-y-auto md:px-0 md:pr-1 md:pb-0"
+      >
+        {projects.map((p, i) => (
+          <button
+            key={p.title}
+            type="button"
+            aria-pressed={i === index}
+            onClick={() => setIndex(i)}
+            className={cn(
+              "focus-visible:ring-ring/50 relative shrink-0 cursor-pointer rounded-md px-3 py-1.5 text-left text-xs whitespace-nowrap transition-colors outline-none focus-visible:ring-[3px] md:whitespace-normal",
+              i === index ? "bg-muted text-foreground" : "text-muted-foreground hover:text-foreground hover:bg-muted/50",
+            )}
+          >
+            {p.title}
+            {i === index && running && (
+              <motion.span
+                key={`progress-${index}`}
+                aria-hidden
+                className="bg-foreground/40 absolute inset-x-2 bottom-0 h-px origin-left"
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: 1 }}
+                transition={{ duration: AUTOPLAY_MS / 1000, ease: "linear" }}
+              />
+            )}
+          </button>
+        ))}
+      </div>
+
+      <ProjectDetail key={project.title} project={project} />
     </div>
   )
 }
