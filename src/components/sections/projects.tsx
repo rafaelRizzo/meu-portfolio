@@ -4,6 +4,7 @@ import { motion } from "motion/react"
 import { FaGithub } from "react-icons/fa6"
 
 import { Button } from "@/components/ui/button"
+import { ScrollArea } from "@/components/ui/scroll-area"
 import { AnimatedSpan, Terminal, TypingAnimation } from "@/components/ui/terminal"
 import { projects, type Project, type Screenshot } from "@/data/projects"
 import { cn } from "@/lib/utils"
@@ -164,7 +165,7 @@ export function Projects() {
   // Mantém o item ativo visível dentro da lista, sem rolar a página.
   useEffect(() => {
     const list = listRef.current
-    const item = list?.children[index] as HTMLElement | undefined
+    const item = list?.querySelectorAll("button")[index]
     if (!list || !item) return
     list.scrollTo({
       top: item.offsetTop - (list.clientHeight - item.offsetHeight) / 2,
@@ -190,12 +191,13 @@ export function Projects() {
       onWheel={stop}
       className="grid gap-4 md:grid-cols-[10.5rem_minmax(0,1fr)] md:gap-6"
     >
-      <div
-        ref={listRef}
+      <ScrollArea
+        viewportRef={listRef}
         role="group"
         aria-label="Projetos"
-        className="relative -mx-1 flex gap-1 overflow-x-auto px-1 pb-1 md:mx-0 md:max-h-[30rem] md:flex-col md:overflow-x-visible md:overflow-y-auto md:px-0 md:pr-1 md:pb-0"
+        viewportClassName="[&>div]:block! md:max-h-[30rem]"
       >
+        <div className="flex gap-1 pb-2 md:flex-col md:pr-3 md:pb-0">
         {projects.map((p, i) => (
           <button
             key={p.title}
@@ -220,7 +222,8 @@ export function Projects() {
             )}
           </button>
         ))}
-      </div>
+        </div>
+      </ScrollArea>
 
       <ProjectDetail key={project.title} project={project} />
     </div>
